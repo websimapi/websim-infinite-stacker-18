@@ -50,7 +50,9 @@ export function setupScene() {
     uiCamera.position.z = 10;
     
     const sky = new Sky();
-    scene.add(sky.mesh);
+    // The background should be in its own scene so camera movement doesn't affect it.
+    const backgroundScene = new THREE.Scene();
+    backgroundScene.add(sky.mesh);
     
-    return { scene, world, camera, renderer, defaultMaterial, uiScene, uiCamera, sky };
+    return { scene, world, camera, renderer, defaultMaterial, uiScene, uiCamera, sky, backgroundScene };
 }

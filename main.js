@@ -8,7 +8,7 @@ import { CanvasUI } from './canvas-ui.js';
 
 // Global state
 let game, ui, replayRecorder, canvasUI;
-let scene, world, camera, renderer, uiScene, uiCamera, sky;
+let scene, world, camera, renderer, uiScene, uiCamera, sky, backgroundScene;
 let currentScore = 0;
 let isScoreSubmitted = false;
 let replayBlobPromise = null;
@@ -25,7 +25,8 @@ function init() {
         defaultMaterial: dm,
         uiScene: us,
         uiCamera: uc,
-        sky: skyInstance
+        sky: skyInstance,
+        backgroundScene: bgScene
     } = setupScene();
     scene = s;
     world = w;
@@ -34,6 +35,7 @@ function init() {
     uiScene = us;
     uiCamera = uc;
     sky = skyInstance;
+    backgroundScene = bgScene;
 
     ui = new UIManager();
     canvasUI = new CanvasUI(uiScene);
@@ -244,7 +246,9 @@ function animate() {
     game.update();
     sky.update();
     
-    renderer.clear();
+    // Render background first, then game, then UI
+    renderer.render(backgroundScene, camera);
+    renderer.clearDepth();
     renderer.render(scene, camera);
     renderer.clearDepth();
     renderer.render(uiScene, uiCamera);
